@@ -9,6 +9,11 @@ import { TrendingUp } from 'lucide-react'
 import SectionTitle from '@/components/global/sectionTitle'
 import { AllProduct, LowStock, Recent, TotalProductsCount } from '@/utilis/action'
 
+type ProductItem = {
+  price: any;
+  quantity: number;
+  createdAt: Date;
+};
 
 async function DashboardPage() {
   const allProduct = await AllProduct()
@@ -17,9 +22,9 @@ async function DashboardPage() {
   const recent = await Recent()
 
 
-  const InStockCount = allProduct.filter((p)=> Number(p.quantity) > 5).length
-  const LowStockCount = allProduct.filter((p)=> Number(p.quantity) <= 5 && Number(p.quantity) >= 1).length
-  const OutOfStockCount = allProduct.filter((p)=> Number(p.quantity) === 0).length
+  const InStockCount = allProduct.filter((p:ProductItem)=> Number(p.quantity) > 5).length
+  const LowStockCount = allProduct.filter((p:ProductItem)=> Number(p.quantity) <= 5 && Number(p.quantity) >= 1).length
+  const OutOfStockCount = allProduct.filter((p:ProductItem)=> Number(p.quantity) === 0).length
 
   const InStockPercentage = allProduct.length > 0 ? Math.round ((InStockCount / allProduct.length) * 100) : 0
   const LowStockPercentage = allProduct.length > 0 ? Math.round ((LowStockCount / allProduct.length) * 100) : 0
